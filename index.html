@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Market & Splitter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="auth-container" class="modal">
+        <div class="auth-card">
+            <h2 id="auth-title">เข้าสู่ระบบ</h2>
+            <form id="auth-form">
+                <input type="email" id="email" placeholder="อีเมลนักศึกษา" required>
+                <input type="password" id="password" placeholder="รหัสผ่าน" required>
+                <button type="submit" id="auth-btn">ยืนยัน</button>
+            </form>
+            <p onclick="toggleAuth()">ยังไม่มีบัญชี? <span>สมัครสมาชิก</span></p>
+        </div>
+    </div>
+
+    <main id="app-content" class="hidden">
+        <nav class="navbar">
+            <div class="logo">CAMPUS<span>SHARE</span></div>
+            <div class="nav-links">
+                <button onclick="showSection('market')">ซื้อ-ขาย</button>
+                <button onclick="showSection('splitter')">หารค่าใช้จ่าย</button>
+                <button id="logout-btn">ออกจากระบบ</button>
+            </div>
+        </nav>
+
+        <section id="market-section">
+            <div class="category-bar">
+                <button class="cat-btn active" data-cat="all">ทั้งหมด</button>
+                <button class="cat-btn" data-cat="eng">วิศวะ</button>
+                <button class="cat-btn" data-cat="arts">ศิลปกรรม</button>
+                <button class="cat-btn" data-cat="sci">วิทยาศาสตร์</button>
+            </div>
+
+            <div class="action-bar">
+                <button class="post-btn" onclick="openPostModal()">+ ลงประกาศขาย</button>
+            </div>
+
+            <div id="product-grid" class="grid">
+                </div>
+        </section>
+
+        <section id="splitter-section" class="hidden">
+            <div class="card">
+                <h3>เครื่องคำนวณตั้งตี้หาร</h3>
+                <input type="number" id="total-amount" placeholder="ยอดเงินรวม">
+                <input type="number" id="total-people" placeholder="จำนวนคน">
+                <button onclick="calculateSplit()">คำนวณ</button>
+                <div id="split-result"></div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
